@@ -22,28 +22,6 @@
     "fileHash": "sha256-6b08c8a115d4038c63d919008c87cf3a3c458872ac9a4d24e295478429d33ea2"
   },
   {
-    "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/IdlixProvider.cs3",
-    "status": 1,
-    "version": 10,
-    "name": "IdlixProvider",
-    "internalName": "IdlixProvider",
-    "authors": [
-      "AdiManu"
-    ],
-    "fileSize": 55488,
-    "repositoryUrl": "https://github.com/kingpoky/cloudstream-repo",
-    "language": "id",
-    "tvTypes": [
-      "TvSeries",
-      "Movie",
-      "Anime",
-      "AsianDrama"
-    ],
-    "iconUrl": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://idlixian.com&size=16",
-    "apiVersion": 1,
-    "fileHash": "sha256-ec198e411c52a646803006321aa7acf40b6368a9fda74b308d144430f3170067"
-  },
-  {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/KisskhProvider.cs3",
     "status": 1,
     "version": 17,
