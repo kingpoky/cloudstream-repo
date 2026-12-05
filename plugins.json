@@ -154,28 +154,6 @@
     "fileHash": "sha256-e43429071f393c931421cf34a5c20663927e8b4a37828cb5d20dbf1467880d04"
   },
   {
-    "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/KuronimeProvider.cs3",
-    "status": 1,
-    "version": 3,
-    "name": "KuronimeProvider",
-    "internalName": "KuronimeProvider",
-    "authors": [
-      "sad25kag"
-    ],
-    "description": "Kuronime \u2014 Streaming Anime Subtitle Indonesia",
-    "fileSize": 39462,
-    "repositoryUrl": "https://github.com/kingpoky/cloudstream-repo",
-    "language": "id",
-    "tvTypes": [
-      "AnimeMovie",
-      "Anime",
-      "OVA"
-    ],
-    "iconUrl": "https://play-lh.googleusercontent.com/EFMkS1T-8txjLFIl9QxjcTRLa7a7Muv08C04b7ongYgodoY_b2T3GpxzGAQEx-eitfQ=w256",
-    "apiVersion": 1,
-    "fileHash": "sha256-3dd02365736fe45b72cdce98bd165129c97c71f0b29df8135c675bfcd784d98b"
-  },
-  {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/OtakudesuProvider.cs3",
     "status": 1,
     "version": 14,
@@ -327,5 +305,29 @@
     "iconUrl": "https://enxapi.id/favicon-32.png",
     "apiVersion": 1,
     "fileHash": "sha256-ceda0b32aae510a98157f7af4b2410662d542871433bbecb04f35ff0006d3aaa"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/IndoStream.cs3",
+    "status": 1,
+    "version": 1,
+    "name": "IndoStream",
+    "internalName": "IndoStream",
+    "authors": [
+      "kingpoky"
+    ],
+    "description": "Samehadaku, Oploverz, LayarAsia, Filmapik, Pusatfilm \u2014 5 situs Indo.",
+    "fileSize": 27492,
+    "repositoryUrl": "https://github.com/kingpoky/cloudstream-repo",
+    "language": "id",
+    "tvTypes": [
+      "Anime",
+      "AnimeMovie",
+      "OVA",
+      "Movie",
+      "TvSeries"
+    ],
+    "iconUrl": "https://v2.samehadaku.how/wp-content/uploads/2023/02/Wano_Country_Arc-300x168.png",
+    "apiVersion": 1,
+    "fileHash": "sha256-b780d212ebf8ab30229716092615e04f3b60ee53589f56912575110d9ff910cd"
   }
 ]
