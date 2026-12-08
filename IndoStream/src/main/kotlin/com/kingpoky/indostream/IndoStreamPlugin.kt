@@ -11,5 +11,9 @@ class IndoStreamPlugin : Plugin() {
         registerMainAPI(OploverzProvider())
         registerMainAPI(LayarAsiaProvider())
         registerMainAPI(FilmapikProvider())
+        // Mirror playback Samehadaku (sametv.online / icefile.biz.id) tidak
+        // terdaftar di extractor APK; tanpa ini loadExtractor melewatinya diam-diam.
+        registerExtractorAPI(SametvExtractor())
+        registerExtractorAPI(IcefileExtractor())
     }
 }
