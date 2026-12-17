@@ -26,7 +26,7 @@ fun getImageAttr(el: org.jsoup.nodes.Element): String? {
  * Boruto) - 4 & 6 server embed valid (blogger.com, vidhidepro.com, abyssplayer.com).
  */
 class Animasu : MainAPI() {
-    override var mainUrl = "https://animasu.love"
+    override var mainUrl = "https://v21.animasu.dog"
     override var name = "Animasu"
     override var lang = "id"
     override val hasMainPage = true
@@ -71,7 +71,7 @@ class Animasu : MainAPI() {
         val episodes = doc.select("ul#daftarepisode > li").mapNotNull { li ->
             val epHref = li.selectFirst("a")?.attr("href") ?: return@mapNotNull null
             val epNum = Regex("""Episode\s*(\d+)""", RegexOption.IGNORE_CASE)
-                .find(li.selectFirst("span.epx")?.text() ?: "")?.groupValues?.get(1)?.toIntOrNull()
+                .find(li.selectFirst("span.epx")?.text() ?: li.text())?.groupValues?.get(1)?.toIntOrNull()
             newEpisode(epHref) { this.episode = epNum }
         }.reversed()
 

@@ -6,7 +6,7 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 
 class SamehadakuProvider : MainAPI() {
-    override var mainUrl = "https://v2.samehadaku.how"
+    override var mainUrl = "https://v1.samehadaku.si"
     override var name = "Samehadaku"
     override var lang = "id"
     override val hasMainPage = true
@@ -20,8 +20,17 @@ class SamehadakuProvider : MainAPI() {
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         val doc = app.get(mainUrl + request.data.format(page)).document
-        val items = doc.select("article.animepost").mapNotNull { toResult(it) }
+        val items = (doc.select("article.animepost").mapNotNull { toResult(it) } +
+            doc.select("div.post-show li").mapNotNull { toPostShow(it) })
+            .distinctBy { it.url }
         return newHomePageResponse(request.name, items)
+    }
+
+    private fun toPostShow(el: Element): SearchResponse? {
+        val a = el.selectFirst("div.dtla h2.entry-title a[href]") ?: return null
+        return newAnimeSearchResponse(stripSub(a.text()), a.attr("href"), TvType.Anime) {
+            posterUrl = el.selectFirst("div.thumb img")?.let { imgUrl(it) }
+        }
     }
 
     private fun toResult(el: Element): SearchResponse? {

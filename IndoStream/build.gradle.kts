@@ -1,8 +1,8 @@
-version = 2
+version = 4
 
 cloudstream {
     language = "id"
-    description = "Samehadaku, Oploverz, LayarAsia, Filmapik, Pusatfilm — 5 situs Indo."
+    description = "Samehadaku, Oploverz, Filmapik — situs Indo."
     authors = listOf("kingpoky")
 
     /**
