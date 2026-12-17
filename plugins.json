@@ -222,14 +222,14 @@
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/Animasu.cs3",
     "status": 1,
-    "version": 1,
+    "version": 2,
     "name": "Animasu",
     "internalName": "Animasu",
     "authors": [
       "kingpoky"
     ],
     "description": "Animasu \u2014 tema anime populer (div.bs/div.tt, mobius/mirror loadLinks).",
-    "fileSize": 11817,
+    "fileSize": 11805,
     "repositoryUrl": "https://github.com/kingpoky/cloudstream-repo",
     "language": "id",
     "tvTypes": [
@@ -238,7 +238,7 @@
     ],
     "iconUrl": "https://animasu.love/wp-content/uploads/2023/01/cropped-favicon-32x32.png",
     "apiVersion": 1,
-    "fileHash": "sha256-af06bf0a49bca8925d109c998d9a34ea765115158f5a0c9a27b23784aeb0d5fb"
+    "fileHash": "sha256-212a1fe7c85d6a29849df441b9167abd5ca2032638a31737e521ec67a8f8dc67"
   },
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/Dubbindo.cs3",
@@ -309,14 +309,14 @@
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/IndoStream.cs3",
     "status": 1,
-    "version": 2,
+    "version": 4,
     "name": "IndoStream",
     "internalName": "IndoStream",
     "authors": [
       "kingpoky"
     ],
-    "description": "Samehadaku, Oploverz, LayarAsia, Filmapik, Pusatfilm \u2014 5 situs Indo.",
-    "fileSize": 32520,
+    "description": "Samehadaku, Oploverz, Filmapik \u2014 situs Indo.",
+    "fileSize": 32739,
     "repositoryUrl": "https://github.com/kingpoky/cloudstream-repo",
     "language": "id",
     "tvTypes": [
@@ -328,6 +328,6 @@
     ],
     "iconUrl": "https://v2.samehadaku.how/wp-content/uploads/2023/02/Wano_Country_Arc-300x168.png",
     "apiVersion": 1,
-    "fileHash": "sha256-8189e9d48132349fcd514de27f33a6ef93588093583fb3a7b2ec09024c8e2119"
+    "fileHash": "sha256-92c4062b38cb47a4a92cd9f5230bba6884904ac5fe2212820eceba032f05438f"
   }
 ]
