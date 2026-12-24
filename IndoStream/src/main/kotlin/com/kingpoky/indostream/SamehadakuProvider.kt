@@ -6,7 +6,7 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 
 class SamehadakuProvider : MainAPI() {
-    override var mainUrl = "https://v1.samehadaku.si"
+    override var mainUrl = "https://samehadaku.casa"
     override var name = "Samehadaku"
     override var lang = "id"
     override val hasMainPage = true
