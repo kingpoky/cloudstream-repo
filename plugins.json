@@ -309,14 +309,14 @@
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/IndoStream.cs3",
     "status": 1,
-    "version": 4,
+    "version": 5,
     "name": "IndoStream",
     "internalName": "IndoStream",
     "authors": [
       "kingpoky"
     ],
     "description": "Samehadaku, Oploverz, Filmapik \u2014 situs Indo.",
-    "fileSize": 32739,
+    "fileSize": 32740,
     "repositoryUrl": "https://github.com/kingpoky/cloudstream-repo",
     "language": "id",
     "tvTypes": [
@@ -328,6 +328,6 @@
     ],
     "iconUrl": "https://v2.samehadaku.how/wp-content/uploads/2023/02/Wano_Country_Arc-300x168.png",
     "apiVersion": 1,
-    "fileHash": "sha256-92c4062b38cb47a4a92cd9f5230bba6884904ac5fe2212820eceba032f05438f"
+    "fileHash": "sha256-b71f7af3a6819cff3dfd3d3325fc1e47796ac0e22181c9a01d1316ae95ff7da1"
   }
 ]
