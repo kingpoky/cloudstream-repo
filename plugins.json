@@ -222,7 +222,7 @@
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/Animasu.cs3",
     "status": 1,
-    "version": 2,
+    "version": 3,
     "name": "Animasu",
     "internalName": "Animasu",
     "authors": [
@@ -238,7 +238,7 @@
     ],
     "iconUrl": "https://animasu.love/wp-content/uploads/2023/01/cropped-favicon-32x32.png",
     "apiVersion": 1,
-    "fileHash": "sha256-212a1fe7c85d6a29849df441b9167abd5ca2032638a31737e521ec67a8f8dc67"
+    "fileHash": "sha256-7b62c222e468652fb20cdccca142f460bdf90683bcc675301dc6dfa1610adf62"
   },
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/Dubbindo.cs3",
