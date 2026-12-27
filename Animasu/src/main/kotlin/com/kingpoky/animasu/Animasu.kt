@@ -26,7 +26,7 @@ fun getImageAttr(el: org.jsoup.nodes.Element): String? {
  * Boruto) - 4 & 6 server embed valid (blogger.com, vidhidepro.com, abyssplayer.com).
  */
 class Animasu : MainAPI() {
-    override var mainUrl = "https://v21.animasu.dog"
+    override var mainUrl = "https://v18.animasu.dog"
     override var name = "Animasu"
     override var lang = "id"
     override val hasMainPage = true
