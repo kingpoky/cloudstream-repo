@@ -2,6 +2,8 @@ package com.sflix
 
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
+import okhttp3.Headers
+import okhttp3.Interceptor
 
 class Sflix : MainAPI() {
     override var mainUrl = "https://sflix.film"
@@ -44,6 +46,26 @@ class Sflix : MainAPI() {
     // FUNGSI PENCURI TOKEN (AUTO-AUTH)
     // ==========================================
     private var currentToken: String? = null
+
+    // Gerbang h5-api.aoneroom.com: /subject/play membalas trailer stub 23s untuk
+    // semua judul KECUALI x-fetch-thief = "everyday" + NBSP. OkHttp men-trim NBSP
+    // di jalur Header biasa, jadi disuntik lewat constructor Headers(String[]).
+    private val thiefInterceptor = Interceptor { chain ->
+        val req = chain.request()
+        val pairs = ArrayList<String>(req.headers.size * 2 + 4)
+        for (i in 0 until req.headers.size) {
+            pairs.add(req.headers.name(i))
+            pairs.add(req.headers.value(i))
+        }
+        pairs.add("x-fetc-url")
+        pairs.add("h5sec\u00A0")
+        pairs.add("x-fetch-thief")
+        pairs.add("everyday\u00A0")
+        val ctor = Headers::class.java.getDeclaredConstructor(Array<String>::class.java)
+        ctor.isAccessible = true
+        val raw = ctor.newInstance(pairs.toTypedArray()) as Headers
+        chain.proceed(req.newBuilder().headers(raw).build())
+    }
 
     private suspend fun getSflixHeaders(): Map<String, String> {
         if (currentToken == null) {
@@ -193,7 +215,8 @@ class Sflix : MainAPI() {
         // 1. Mengambil data detail utama
         val responseData = app.get(
             url = detailUrl,
-            headers = headersData
+            headers = headersData,
+            interceptor = thiefInterceptor
         ).parsedSafe<SflixDetailResponse>()?.data
             ?: throw ErrorLoadingException("Gagal mengambil detail dari Sflix")
 
@@ -315,7 +338,8 @@ class Sflix : MainAPI() {
         
         val response = app.get(
             url = data,
-            headers = requestHeaders 
+            headers = requestHeaders,
+            interceptor = thiefInterceptor
         ).parsedSafe<SflixPlayResponse>()?.data
 
         response?.streams?.forEach { stream ->
