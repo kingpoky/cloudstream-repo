@@ -13,28 +13,19 @@ import com.lagradost.cloudstream3.utils.AppUtils.tryParseJson
  * di sana), tapi jalur playback-nya BERBEDA SAMA SEKALI dan jauh lebih
  * pendek: tidak ada iframe, tidak ada extractor pihak ketiga.
  *
- * `/episode/<slug>/sources` mengembalikan 28 sumber siap pakai bertingkat
+ * `/episode/<slug>/sources` mengembalikan sumber siap pakai bertingkat
  * 360/480/720/1080 dengan `type` hls atau mp4. Field `url`-nya berbentuk
  * `stream/proxy?t=<token>` — RELATIF terhadap /api/v1.
  *
- * TEMUAN PENTING (RE 21/10/2026): token `t=` BUKAN JWT bertanda tangan.
- * Isinya base64url dua segmen; segmen pertama adalah JSON polos:
- *     {"u":"<URL CDN asli>","h":{Origin,Referer},"e":<unix expiry>}
- * Jadi URL CDN sebenarnya dan header yang dibutuhkannya ada di dalam token
- * itu sendiri, dalam teks terbuka. Provider ini MEMBUKA token dan memutar
- * langsung dari CDN, bukan lewat proxy enxapi:
- *   - nol bandwidth menumpang server mereka (mereka cuma pembungkus),
- *   - tidak ada single point of failure kalau proxy di-rate-limit,
- *   - header Origin/Referer yang benar ikut dari token, bukan ditebak.
- * Kalau token gagal dibuka (format berubah), fallback ke URL proxy — itu
- * tetap sah dan terbukti memutar.
+ * KOREKSI 15/12/2026 (diverifikasi ulang 01/01/2027): CDN langsung (upbolt.to)
+ * membalas 403 untuk SEMUA UA dan SEMUA IP — MiniPC maupun IP rumah (SOCKS
+ * stb-psw). Yang tetap 200 hanya `stream/proxy`, dan ffprobe-nya
+ * `h264 1920x1080 1420s`. Karena itu provider memutar LEWAT PROXY; token `t=`
+ * tidak lagi dibuka (ProxyToken dihapus).
  *
- * Diverifikasi ffprobe 21/10/2026, One Piece eps 1180:
- *   proxy  -> h264 1920x1080 1416s
- *   CDN langsung (edge02.upbolt.to) -> h264 1920x1080 1416s  (identik)
- *   56/56 token dari 2 episode terbuka bersih; `e` berumur 6 jam.
- * Host CDN yang muncul: upbolt.to, pixeldrain.com, s3.animeverse.id,
- * archive.org, cdn.odcloud.net.
+ * Riwayat 21/10/2026 — saat itu CDN langsung masih 200 (edge02.upbolt.to,
+ * `h264 1920x1080 1416s`, identik dengan proxy) sehingga token dibuka dan
+ * diputar langsung. Keadaan itu sudah TIDAK berlaku; jangan dikembalikan.
  */
 class EnxapiAnime : MainAPI() {
     override var mainUrl = "https://enxapi.id"
@@ -136,8 +127,10 @@ class EnxapiAnime : MainAPI() {
             val raw = s.url ?: return@forEach
             // `url` relatif terhadap /api/v1 — jalur proxy, dipakai sebagai cadangan.
             val proxied = if (raw.startsWith("http")) raw else "$api/${raw.removePrefix("/")}"
-            val direct = ProxyToken.unwrap(raw)
-            val target = direct?.url ?: proxied
+            // 15/12/2026: CDN langsung (upbolt) membalas 403 untuk SEMUA UA dan
+            // SEMUA IP (MiniPC + IP rumah), sementara `stream/proxy` tetap 200
+            // dan ffprobe h264 1920x1080 1420s. Jadi yang dipakai proxy.
+            val target = proxied
             val linkType =
                 if (s.type.equals("hls", true)) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
             val label = "${s.provider ?: name} ${s.quality.orEmpty()}".trim()
@@ -145,13 +138,12 @@ class EnxapiAnime : MainAPI() {
             callback(
                 newExtractorLink(name, label, target, linkType) {
                     this.quality = getQualityFromName(s.quality)
-                    // Header CDN datang dari token; untuk jalur proxy cukup Referer situs.
-                    this.referer = direct?.headers?.get("Referer") ?: "$mainUrl/"
+                    // Jalur proxy cukup Referer situs.
+                    this.referer = "$mainUrl/"
                     // UA ikut DI SETIAP link: pemutar menembak URL ini sendiri,
                     // di luar apiHeaders. Jalur proxy melewati Cloudflare lagi
                     // dan akan 403 tanpa UA browser.
-                    this.headers = mapOf("User-Agent" to UA_BROWSER) +
-                        (direct?.headers ?: emptyMap())
+                    this.headers = mapOf("User-Agent" to UA_BROWSER)
                 }
             )
         }
