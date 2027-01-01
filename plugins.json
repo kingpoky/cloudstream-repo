@@ -134,13 +134,13 @@
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/Sflix.cs3",
     "status": 1,
-    "version": 4,
+    "version": 5,
     "name": "Sflix",
     "internalName": "Sflix",
     "authors": [
       "AdiManu"
     ],
-    "fileSize": 36571,
+    "fileSize": 36607,
     "repositoryUrl": "https://github.com/kingpoky/cloudstream-repo",
     "language": "id",
     "tvTypes": [
@@ -151,7 +151,7 @@
     ],
     "iconUrl": "https://sflix.film/favicon.ico",
     "apiVersion": 1,
-    "fileHash": "sha256-36f4e68dd3cd254cdcbf3d155621981698ebe230f16fb04710f1eee78db1809a"
+    "fileHash": "sha256-2eb9e4d4f3fad9c3a1b82d1d96a45c56a92596490f63d639321da374ba5694d7"
   },
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/OtakudesuProvider.cs3",
