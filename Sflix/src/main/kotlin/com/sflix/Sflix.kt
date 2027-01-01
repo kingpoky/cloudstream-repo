@@ -61,6 +61,8 @@ class Sflix : MainAPI() {
         pairs.add("h5sec\u00A0")
         pairs.add("x-fetch-thief")
         pairs.add("everyday\u00A0")
+        pairs.add("x-fetch-thief1")
+        pairs.add("everyday1\u00A0")
         val ctor = Headers::class.java.getDeclaredConstructor(Array<String>::class.java)
         ctor.isAccessible = true
         val raw = ctor.newInstance(pairs.toTypedArray()) as Headers
@@ -259,7 +261,7 @@ class Sflix : MainAPI() {
 
         // 3. Merakit dan mengembalikan data lengkap ke Cloudstream
         if (subject.subjectType == 1) {
-            val playUrl = "https://h5-api.aoneroom.com/wefeed-h5api-bff/subject/play?subjectId=$subjectId&se=0&ep=0&detailPath=$url"
+            val playUrl = "https://h5-api.aoneroom.com/wefeed-h5api-bff/subject/play?subjectId=$subjectId&se=0&ep=0&seep=all&detailPath=$url"
             
             return newMovieLoadResponse(title, url, TvType.Movie, playUrl) {
                 this.posterUrl = poster
@@ -284,7 +286,7 @@ class Sflix : MainAPI() {
                 val maxEp = season.maxEp ?: 0
                 
                 for (epNum in 1..maxEp) {
-                    val playUrl = "https://h5-api.aoneroom.com/wefeed-h5api-bff/subject/play?subjectId=$subjectId&se=$seasonNum&ep=$epNum&detailPath=$url"
+                    val playUrl = "https://h5-api.aoneroom.com/wefeed-h5api-bff/subject/play?subjectId=$subjectId&se=$seasonNum&ep=$epNum&seep=all&detailPath=$url"
                     
                     episodeList.add(
                         newEpisode(playUrl) {
