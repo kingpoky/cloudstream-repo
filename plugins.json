@@ -287,14 +287,14 @@
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/Enxapi.cs3",
     "status": 1,
-    "version": 2,
+    "version": 3,
     "name": "Enxapi",
     "internalName": "Enxapi",
     "authors": [
       "kingpoky"
     ],
     "description": "Enxapi \u2014 katalog donghua sub Indo lewat JSON API /api/v1 (bukan scraping HTML).",
-    "fileSize": 39433,
+    "fileSize": 36869,
     "repositoryUrl": "https://github.com/kingpoky/cloudstream-repo",
     "language": "id",
     "tvTypes": [
@@ -304,7 +304,7 @@
     ],
     "iconUrl": "https://enxapi.id/favicon-32.png",
     "apiVersion": 1,
-    "fileHash": "sha256-ceda0b32aae510a98157f7af4b2410662d542871433bbecb04f35ff0006d3aaa"
+    "fileHash": "sha256-b0aa388cde5fbbadfea3f79a6399238c9d8b9ba78feaaf50b41d700ca3446078"
   },
   {
     "url": "https://raw.githubusercontent.com/kingpoky/cloudstream-repo/builds/IndoStream.cs3",
